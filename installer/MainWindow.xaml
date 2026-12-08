@@ -1,0 +1,564 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Установка — Лист"
+        Width="820" Height="544"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType"
+        FontFamily="Segoe UI">
+
+  <Window.Resources>
+    <!-- Primary Prussian Ink button -->
+    <Style x:Key="PrimaryBtn" TargetType="Button">
+      <Setter Property="Background" Value="#1B4965"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="24,0"/>
+      <Setter Property="Height" Value="38"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#14394F"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#0F2C3D"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Bd" Property="Opacity" Value="0.5"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Secondary quiet button -->
+    <Style x:Key="SecondaryBtn" TargetType="Button">
+      <Setter Property="Background" Value="#F3F5F8"/>
+      <Setter Property="Foreground" Value="#18202A"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="Padding" Value="14,0"/>
+      <Setter Property="Height" Value="34"/>
+      <Setter Property="BorderBrush" Value="#D3DCE4"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="6"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#E7ECF1"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#BFCAD5"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#DCE3EA"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Window chrome buttons -->
+    <Style x:Key="WinIconBtn" TargetType="Button">
+      <Setter Property="Width" Value="32"/>
+      <Setter Property="Height" Value="28"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#5C6B7A"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="6">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#EDF1F5"/>
+                <Setter Property="Foreground" Value="#18202A"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="WinCloseBtn" TargetType="Button" BasedOn="{StaticResource WinIconBtn}">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="6">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#C42B1C"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Custom tactile checkbox -->
+    <Style x:Key="ListCheckBox" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="#18202A"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent">
+              <Border x:Name="Box"
+                      Width="18" Height="18"
+                      CornerRadius="4.5"
+                      Background="#FFFFFF"
+                      BorderBrush="#9AA8B6"
+                      BorderThickness="1.5"
+                      Margin="0,1,11,0"
+                      VerticalAlignment="Top">
+                <Path x:Name="Mark"
+                      Data="M 0,4.2 L 3.3,7.5 L 9.5,0.8"
+                      Stroke="#FFFFFF"
+                      StrokeThickness="2"
+                      StrokeStartLineCap="Round"
+                      StrokeEndLineCap="Round"
+                      StrokeLineJoin="Round"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      Visibility="Collapsed"/>
+              </Border>
+              <ContentPresenter VerticalAlignment="Center"/>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Box" Property="Background" Value="#1B4965"/>
+                <Setter TargetName="Box" Property="BorderBrush" Value="#1B4965"/>
+                <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Box" Property="BorderBrush" Value="#1B4965"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <!-- Outer margin for realistic layered drop shadow -->
+  <Grid Margin="20">
+    <Border x:Name="ShellBorder"
+            CornerRadius="12"
+            Background="#FFFFFF"
+            BorderBrush="#CBD5DF"
+            BorderThickness="1">
+      <Border.Effect>
+        <DropShadowEffect BlurRadius="28" ShadowDepth="8" Direction="270" Color="#101A26" Opacity="0.24"/>
+      </Border.Effect>
+
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="288"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ================================================================
+             LEFT BRAND RAIL (Prussian Ink + miniature optical sheet preview)
+             ================================================================ -->
+        <Border Grid.Column="0" x:Name="LeftDragArea" CornerRadius="11,0,0,11" ClipToBounds="True">
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0.15,1">
+              <GradientStop Color="#1F5372" Offset="0"/>
+              <GradientStop Color="#18435D" Offset="0.52"/>
+              <GradientStop Color="#113043" Offset="1"/>
+            </LinearGradientBrush>
+          </Border.Background>
+
+          <Grid>
+            <!-- Quiet drafting grid texture -->
+            <Canvas IsHitTestVisible="False" Opacity="0.055">
+              <Line X1="40" Y1="0" X2="40" Y2="520" Stroke="#FFFFFF" StrokeThickness="1"/>
+              <Line X1="100" Y1="0" X2="100" Y2="520" Stroke="#FFFFFF" StrokeThickness="1"/>
+              <Line X1="160" Y1="0" X2="160" Y2="520" Stroke="#FFFFFF" StrokeThickness="1"/>
+              <Line X1="220" Y1="0" X2="220" Y2="520" Stroke="#FFFFFF" StrokeThickness="1"/>
+              <Line X1="0" Y1="80" X2="288" Y2="80" Stroke="#FFFFFF" StrokeThickness="1"/>
+              <Line X1="0" Y1="160" X2="288" Y2="160" Stroke="#FFFFFF" StrokeThickness="1"/>
+              <Line X1="0" Y1="240" X2="288" Y2="240" Stroke="#FFFFFF" StrokeThickness="1"/>
+              <Line X1="0" Y1="320" X2="288" Y2="320" Stroke="#FFFFFF" StrokeThickness="1"/>
+              <Line X1="0" Y1="400" X2="288" Y2="400" Stroke="#FFFFFF" StrokeThickness="1"/>
+              <Line X1="0" Y1="480" X2="288" Y2="480" Stroke="#FFFFFF" StrokeThickness="1"/>
+            </Canvas>
+
+            <DockPanel Margin="26,26,26,24" LastChildFill="True">
+              <!-- Brand header -->
+              <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center">
+                <Grid Width="34" Height="38" Margin="0,0,11,0">
+                  <Path Data="M 5,1 L 21,1 L 32,12 L 32,33 C 32,35.8 29.8,37 27,37 L 5,37 C 2.2,37 1,34.8 1,32 L 1,6 C 1,3.2 2.2,1 5,1 Z"
+                        Fill="#FFFFFF"/>
+                  <Path Data="M 21,1 L 32,12 L 24.5,12 C 22.4,12 21,10.6 21,8.5 Z"
+                        Fill="#6CB4DC"/>
+                  <Rectangle Width="12" Height="2.6" RadiusX="1.3" RadiusY="1.3" Fill="#1B4965" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="6.5,14,0,0"/>
+                  <Rectangle Width="18" Height="2.2" RadiusX="1.1" RadiusY="1.1" Fill="#6C8193" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="6.5,20,0,0"/>
+                  <Rectangle Width="16" Height="2.2" RadiusX="1.1" RadiusY="1.1" Fill="#6C8193" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="6.5,25,0,0"/>
+                  <Rectangle Width="10" Height="2.2" RadiusX="1.1" RadiusY="1.1" Fill="#9BB0C1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="6.5,30,0,0"/>
+                </Grid>
+                <StackPanel VerticalAlignment="Center">
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Лист" FontFamily="Georgia" FontSize="22" FontWeight="Bold" Foreground="#FFFFFF"/>
+                    <Border Background="#2B6485" CornerRadius="4" Padding="6,1.5" Margin="9,3,0,0" VerticalAlignment="Center">
+                      <TextBlock x:Name="VersionBadge" Text="1.0.0" FontSize="10.5" Foreground="#D4E8F4" FontWeight="Medium"/>
+                    </Border>
+                  </StackPanel>
+                  <TextBlock Text="Редактор Markdown" FontSize="11.5" Foreground="#A9C8DB" Margin="0,1,0,0"/>
+                </StackPanel>
+              </StackPanel>
+
+              <!-- Quiet feature summary at bottom -->
+              <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                  <Path Data="M 1,5 L 4,8 L 9.5,2" Stroke="#7CC4E8" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="0,1,9,0"/>
+                  <TextBlock Text="Визуальное письмо как в Word" FontSize="12" Foreground="#DBE9F2"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                  <Path Data="M 1,5 L 4,8 L 9.5,2" Stroke="#7CC4E8" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="0,1,9,0"/>
+                  <TextBlock Text="Таблицы, KaTeX и схемы Mermaid" FontSize="12" Foreground="#DBE9F2"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <Path Data="M 1,5 L 4,8 L 9.5,2" Stroke="#7CC4E8" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="0,1,9,0"/>
+                  <TextBlock Text="Экспорт в Word (.docx), HTML и PDF" FontSize="12" Foreground="#DBE9F2"/>
+                </StackPanel>
+              </StackPanel>
+
+              <!-- Miniature floating document sheet preview -->
+              <Border VerticalAlignment="Center"
+                      Margin="0,16,0,10"
+                      Background="#FFFFFF"
+                      CornerRadius="7"
+                      Padding="16,14,16,14">
+                <Border.Effect>
+                  <DropShadowEffect BlurRadius="22" ShadowDepth="8" Direction="270" Color="#071622" Opacity="0.4"/>
+                </Border.Effect>
+                <StackPanel>
+                  <!-- Mini toolbar dots -->
+                  <DockPanel Margin="0,0,0,9">
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                      <Border Background="#E7EEF3" CornerRadius="3" Padding="5,1.5" Margin="0,0,4,0">
+                        <TextBlock Text="Заметки.md" FontSize="8.5" Foreground="#1B4965" FontWeight="SemiBold"/>
+                      </Border>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                      <TextBlock Text="B" FontSize="8.5" FontWeight="Bold" Foreground="#566373" Margin="0,0,5,0"/>
+                      <TextBlock Text="I" FontSize="8.5" FontStyle="Italic" FontFamily="Georgia" Foreground="#566373" Margin="0,0,5,0"/>
+                      <TextBlock Text="H1" FontSize="8" FontWeight="SemiBold" Foreground="#1B4965"/>
+                    </StackPanel>
+                  </DockPanel>
+                  <Border Height="1" Background="#E6ECF1" Margin="-16,0,-16,11"/>
+
+                  <!-- Mini document heading -->
+                  <TextBlock Text="Заголовок статьи" FontFamily="Georgia" FontSize="14.5" FontWeight="Bold" Foreground="#18202A"/>
+                  <Border Height="1" Background="#EDF1F5" Margin="0,5,0,9"/>
+
+                  <!-- Mini paragraph lines -->
+                  <Rectangle Height="4.2" RadiusX="2" RadiusY="2" Fill="#CBD5DF" HorizontalAlignment="Stretch" Margin="0,0,8,5"/>
+                  <Rectangle Height="4.2" RadiusX="2" RadiusY="2" Fill="#D8E0E8" HorizontalAlignment="Stretch" Margin="0,0,26,10"/>
+
+                  <!-- Mini GitHub Tip callout -->
+                  <Border Background="#EDF7F2" BorderBrush="#1B6B4C" BorderThickness="2.5,0,0,0" CornerRadius="0,4,4,0" Padding="8,6" Margin="0,0,0,10">
+                    <StackPanel>
+                      <TextBlock Text="Совет" FontSize="8.5" FontWeight="SemiBold" Foreground="#1B6B4C" Margin="0,0,0,3"/>
+                      <Rectangle Height="3.6" RadiusX="1.8" RadiusY="1.8" Fill="#A3CEBC" HorizontalAlignment="Stretch" Margin="0,0,12,0"/>
+                    </StackPanel>
+                  </Border>
+
+                  <!-- Mini task items -->
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <Border Width="9" Height="9" CornerRadius="2" Background="#1B4965" Margin="0,0,6,0">
+                      <Path Data="M 2,4.5 L 3.8,6.4 L 7.2,2.7" Stroke="#FFFFFF" StrokeThickness="1.3"/>
+                    </Border>
+                    <Rectangle Height="3.6" Width="104" RadiusX="1.8" RadiusY="1.8" Fill="#B8C4CF" VerticalAlignment="Center"/>
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <Border Width="9" Height="9" CornerRadius="2" BorderBrush="#8FA0B0" BorderThickness="1" Margin="0,0,6,0"/>
+                    <Rectangle Height="3.6" Width="126" RadiusX="1.8" RadiusY="1.8" Fill="#CBD5DF" VerticalAlignment="Center"/>
+                  </StackPanel>
+
+                  <!-- Mini table grid -->
+                  <Border BorderBrush="#D7DFE7" BorderThickness="1" CornerRadius="3" ClipToBounds="True">
+                    <Grid>
+                      <Grid.RowDefinitions>
+                        <RowDefinition Height="13"/>
+                        <RowDefinition Height="13"/>
+                      </Grid.RowDefinitions>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.2*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="0.8*"/>
+                      </Grid.ColumnDefinitions>
+                      <Border Grid.Row="0" Grid.ColumnSpan="3" Background="#F3F6F9" BorderBrush="#D7DFE7" BorderThickness="0,0,0,1"/>
+                      <Rectangle Grid.Row="0" Grid.Column="0" Height="3.2" Width="38" Fill="#6C7D8E" RadiusX="1.5" RadiusY="1.5" HorizontalAlignment="Left" Margin="6,0,0,0"/>
+                      <Rectangle Grid.Row="0" Grid.Column="1" Height="3.2" Width="28" Fill="#6C7D8E" RadiusX="1.5" RadiusY="1.5" HorizontalAlignment="Left" Margin="6,0,0,0"/>
+                      <Rectangle Grid.Row="0" Grid.Column="2" Height="3.2" Width="22" Fill="#6C7D8E" RadiusX="1.5" RadiusY="1.5" HorizontalAlignment="Right" Margin="0,0,6,0"/>
+                      <Rectangle Grid.Row="1" Grid.Column="0" Height="3" Width="44" Fill="#BCC7D2" RadiusX="1.5" RadiusY="1.5" HorizontalAlignment="Left" Margin="6,0,0,0"/>
+                      <Rectangle Grid.Row="1" Grid.Column="1" Height="3" Width="32" Fill="#BCC7D2" RadiusX="1.5" RadiusY="1.5" HorizontalAlignment="Left" Margin="6,0,0,0"/>
+                      <Rectangle Grid.Row="1" Grid.Column="2" Height="3" Width="18" Fill="#1B4965" Opacity="0.65" RadiusX="1.5" RadiusY="1.5" HorizontalAlignment="Right" Margin="0,0,6,0"/>
+                    </Grid>
+                  </Border>
+                </StackPanel>
+              </Border>
+            </DockPanel>
+          </Grid>
+        </Border>
+
+        <!-- ================================================================
+             RIGHT OPTICAL-PAPER WORKSPACE
+             ================================================================ -->
+        <Border Grid.Column="1" Background="#FFFFFF" CornerRadius="0,11,11,0">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="44"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+
+          <!-- Top window drag & controls -->
+          <Grid Grid.Row="0" x:Name="TopDragArea" Background="Transparent">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="34,4,0,0">
+              <Ellipse x:Name="Dot1" Width="7" Height="7" Fill="#1B4965" Margin="0,0,6,0"/>
+              <Ellipse x:Name="Dot2" Width="7" Height="7" Fill="#D7DFE7" Margin="0,0,6,0"/>
+              <Ellipse x:Name="Dot3" Width="7" Height="7" Fill="#D7DFE7"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,2,10,0">
+              <Button x:Name="MinBtn" Style="{StaticResource WinIconBtn}" ToolTip="Свернуть" Margin="0,0,2,0">
+                <Path Data="M 0,0 L 10,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.35"/>
+              </Button>
+              <Button x:Name="CloseBtn" Style="{StaticResource WinCloseBtn}" ToolTip="Закрыть">
+                <Path Data="M 0,0 L 9,9 M 9,0 L 0,9" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.35"/>
+              </Button>
+            </StackPanel>
+          </Grid>
+
+          <!-- SCREEN 1: WELCOME & OPTIONS -->
+          <DockPanel x:Name="ViewWelcome" Grid.Row="1" Margin="34,6,34,26" Visibility="Visible">
+            <StackPanel DockPanel.Dock="Top">
+              <TextBlock Text="Установка «Листа»" FontFamily="Georgia" FontSize="24" FontWeight="Bold" Foreground="#18202A"/>
+              <TextBlock Text="Чистое чтение и редактирование Markdown-документов на компьютере. Все шрифты и движки работают локально без интернета."
+                         FontSize="12.8" LineHeight="19" Foreground="#566373" TextWrapping="Wrap" Margin="0,7,0,18"/>
+
+              <!-- Running app warning (hidden unless Лист.exe is active) -->
+              <Border x:Name="RunningBanner" Visibility="Collapsed"
+                      Background="#FBF5E6" BorderBrush="#E5C88B" BorderThickness="1" CornerRadius="7"
+                      Padding="11,8" Margin="0,0,0,12">
+                <TextBlock Text="Сейчас запущен «Лист» — перед установкой мы аккуратно закроем его окно."
+                           FontSize="11.8" Foreground="#8A5608" TextWrapping="Wrap"/>
+              </Border>
+
+              <!-- Options card -->
+              <Border Background="#F5F7FA" BorderBrush="#E1E7EE" BorderThickness="1" CornerRadius="9" Padding="15,13,15,13" Margin="0,0,0,18">
+                <StackPanel>
+                  <CheckBox x:Name="ChkAssoc" Style="{StaticResource ListCheckBox}" IsChecked="True" Margin="0,0,0,12">
+                    <StackPanel>
+                      <TextBlock Text="Открывать файлы .md по умолчанию" FontWeight="SemiBold" FontSize="12.8" Foreground="#18202A"/>
+                      <TextBlock Text=".md, .markdown, .mdown, .mkd, .mdx" FontSize="11" Foreground="#6C7A89" Margin="0,1,0,0"/>
+                    </StackPanel>
+                  </CheckBox>
+                  <Border Height="1" Background="#E6ECF2" Margin="0,0,0,11"/>
+                  <CheckBox x:Name="ChkDesktop" Style="{StaticResource ListCheckBox}" IsChecked="True" Margin="0,0,0,10"
+                            Content="Создать ярлык на рабочем столе"/>
+                  <CheckBox x:Name="ChkStartMenu" Style="{StaticResource ListCheckBox}" IsChecked="True"
+                            Content="Добавить ярлык в меню «Пуск»"/>
+                </StackPanel>
+              </Border>
+
+              <!-- Install directory picker -->
+              <DockPanel Margin="0,0,0,6">
+                <TextBlock Text="Папка установки" FontSize="12" FontWeight="SemiBold" Foreground="#445261" DockPanel.Dock="Left"/>
+                <TextBlock x:Name="SpaceLabel" Text="~270 МБ" FontSize="11.5" Foreground="#707E8E" HorizontalAlignment="Right"/>
+              </DockPanel>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="8"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Background="#FFFFFF" BorderBrush="#CBD5DF" BorderThickness="1" CornerRadius="6" Height="34" Padding="10,0">
+                  <TextBox x:Name="PathInput"
+                           BorderThickness="0"
+                           Background="Transparent"
+                           Foreground="#18202A"
+                           FontSize="12.3"
+                           VerticalContentAlignment="Center"/>
+                </Border>
+                <Button x:Name="BrowseBtn" Grid.Column="2" Content="Обзор…" Style="{StaticResource SecondaryBtn}"/>
+              </Grid>
+            </StackPanel>
+
+            <!-- Bottom action row -->
+            <DockPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom">
+              <TextBlock Text="Без прав администратора" FontSize="11.5" Foreground="#7B8897" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+              <Button x:Name="InstallBtn" Content="Установить" Style="{StaticResource PrimaryBtn}" MinWidth="150" HorizontalAlignment="Right"/>
+            </DockPanel>
+          </DockPanel>
+
+          <!-- SCREEN 2: INSTALLING PROGRESS -->
+          <DockPanel x:Name="ViewProgress" Grid.Row="1" Margin="34,26,34,26" Visibility="Collapsed">
+            <StackPanel DockPanel.Dock="Top">
+              <TextBlock Text="Устанавливаем «Лист»" FontFamily="Georgia" FontSize="24" FontWeight="Bold" Foreground="#18202A"/>
+              <TextBlock x:Name="ProgressStatusText" Text="Подготовка файлов…" FontSize="13" Foreground="#566373" Margin="0,8,0,22"/>
+
+              <!-- Crisp thin progress track -->
+              <DockPanel Margin="0,0,0,7">
+                <TextBlock x:Name="ProgressSubText" Text="Проверка целостности пакета" FontSize="11.8" Foreground="#6C7A89" DockPanel.Dock="Left"/>
+                <TextBlock x:Name="ProgressPctText" Text="0%" FontSize="12.5" FontWeight="SemiBold" Foreground="#1B4965" HorizontalAlignment="Right"/>
+              </DockPanel>
+              <Border x:Name="ProgressTrack" Height="9" CornerRadius="4.5" Background="#E6ECF1" ClipToBounds="True" Margin="0,0,0,28">
+                <Border x:Name="ProgressFill" Width="0" HorizontalAlignment="Left" CornerRadius="4.5">
+                  <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                      <GradientStop Color="#1B4965" Offset="0"/>
+                      <GradientStop Color="#2B6F97" Offset="1"/>
+                    </LinearGradientBrush>
+                  </Border.Background>
+                </Border>
+              </Border>
+
+              <!-- 4-step live checklist -->
+              <Border Background="#F5F7FA" BorderBrush="#E1E7EE" BorderThickness="1" CornerRadius="9" Padding="16,14">
+                <StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <Border x:Name="StepDot1" Width="18" Height="18" CornerRadius="9" Background="#E2E8EE" Margin="0,0,11,0">
+                      <TextBlock x:Name="StepIcon1" Text="1" FontSize="10" FontWeight="SemiBold" Foreground="#607080" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock x:Name="StepLbl1" Text="Проверка и подготовка установщика" FontSize="12.8" Foreground="#4B5867" VerticalAlignment="Center"/>
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <Border x:Name="StepDot2" Width="18" Height="18" CornerRadius="9" Background="#E2E8EE" Margin="0,0,11,0">
+                      <TextBlock x:Name="StepIcon2" Text="2" FontSize="10" FontWeight="SemiBold" Foreground="#607080" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock x:Name="StepLbl2" Text="Распаковка файлов приложения" FontSize="12.8" Foreground="#7A8796" VerticalAlignment="Center"/>
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <Border x:Name="StepDot3" Width="18" Height="18" CornerRadius="9" Background="#E2E8EE" Margin="0,0,11,0">
+                      <TextBlock x:Name="StepIcon3" Text="3" FontSize="10" FontWeight="SemiBold" Foreground="#607080" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock x:Name="StepLbl3" Text="Создание ярлыков Windows" FontSize="12.8" Foreground="#7A8796" VerticalAlignment="Center"/>
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal">
+                    <Border x:Name="StepDot4" Width="18" Height="18" CornerRadius="9" Background="#E2E8EE" Margin="0,0,11,0">
+                      <TextBlock x:Name="StepIcon4" Text="4" FontSize="10" FontWeight="SemiBold" Foreground="#607080" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock x:Name="StepLbl4" Text="Регистрация ассоциаций .md" FontSize="12.8" Foreground="#7A8796" VerticalAlignment="Center"/>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+            <TextBlock DockPanel.Dock="Bottom" VerticalAlignment="Bottom"
+                       Text="Обычно это занимает 10–15 секунд. Пожалуйста, не закрывайте окно."
+                       FontSize="11.5" Foreground="#7B8897"/>
+          </DockPanel>
+
+          <!-- SCREEN 3: COMPLETE -->
+          <DockPanel x:Name="ViewDone" Grid.Row="1" Margin="34,26,34,26" Visibility="Collapsed">
+            <StackPanel DockPanel.Dock="Top">
+              <Border Width="48" Height="48" CornerRadius="24" Background="#EDF7F2" HorizontalAlignment="Left" Margin="0,0,0,16">
+                <Path Data="M 0,6.5 L 6,12.5 L 18,0"
+                      Stroke="#1B6B4C"
+                      StrokeThickness="3"
+                      StrokeStartLineCap="Round"
+                      StrokeEndLineCap="Round"
+                      StrokeLineJoin="Round"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"/>
+              </Border>
+
+              <TextBlock Text="Лист готов к работе" FontFamily="Georgia" FontSize="24" FontWeight="Bold" Foreground="#18202A"/>
+              <TextBlock Text="Приложение установлено. Теперь любой файл Markdown можно открывать двойным кликом или перетаскивать в окно."
+                         FontSize="12.8" LineHeight="19" Foreground="#566373" TextWrapping="Wrap" Margin="0,8,0,18"/>
+
+              <Border Background="#F5F7FA" BorderBrush="#E1E7EE" BorderThickness="1" CornerRadius="9" Padding="15,12" Margin="0,0,0,16">
+                <StackPanel>
+                  <TextBlock Text="Папка установки" FontSize="11" Foreground="#707E8E" Margin="0,0,0,2"/>
+                  <TextBlock x:Name="DonePathText" Text="" FontSize="12.5" FontWeight="Medium" Foreground="#1B4965"
+                             TextTrimming="CharacterEllipsis" Cursor="Hand" TextDecorations="Underline"/>
+                  <Border Height="1" Background="#E6ECF2" Margin="0,10,0,9"/>
+                  <TextBlock x:Name="DoneAssocText" Text="Файлы .md привязаны к «Листу»" FontSize="12.3" Foreground="#1B6B4C" FontWeight="Medium"/>
+                </StackPanel>
+              </Border>
+
+              <!-- Shown only if Windows UserChoice already locks .md to another app -->
+              <Border x:Name="UserChoiceBanner" Visibility="Collapsed"
+                      Background="#FBF5E6" BorderBrush="#E5C88B" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="0,0,0,14">
+                <DockPanel>
+                  <Button x:Name="OpenSettingsBtn" DockPanel.Dock="Right" Content="Открыть настройки" Style="{StaticResource SecondaryBtn}" Height="28" FontSize="11.5" Padding="10,0" Margin="10,0,0,0"/>
+                  <TextBlock Text="За .md уже закреплено другое приложение. Выберите «Лист» в настройках Windows."
+                             FontSize="11.5" Foreground="#8A5608" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </DockPanel>
+              </Border>
+
+              <CheckBox x:Name="ChkLaunch" Style="{StaticResource ListCheckBox}" IsChecked="True"
+                        Content="Запустить «Лист» после закрытия установщика"/>
+            </StackPanel>
+
+            <DockPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom">
+              <Button x:Name="OpenFolderBtn" Content="Открыть папку" Style="{StaticResource SecondaryBtn}" Height="38" DockPanel.Dock="Left"/>
+              <Button x:Name="FinishBtn" Content="Запустить Лист" Style="{StaticResource PrimaryBtn}" MinWidth="164" HorizontalAlignment="Right"/>
+            </DockPanel>
+          </DockPanel>
+
+          <!-- SCREEN 4: ERROR -->
+          <DockPanel x:Name="ViewError" Grid.Row="1" Margin="34,26,34,26" Visibility="Collapsed">
+            <StackPanel DockPanel.Dock="Top">
+              <Border Width="48" Height="48" CornerRadius="24" Background="#FCEFEF" HorizontalAlignment="Left" Margin="0,0,0,16">
+                <Path Data="M 0,0 L 14,14 M 14,0 L 0,14"
+                      Stroke="#A12622"
+                      StrokeThickness="3"
+                      StrokeStartLineCap="Round"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"/>
+              </Border>
+              <TextBlock Text="Не удалось установить" FontFamily="Georgia" FontSize="23" FontWeight="Bold" Foreground="#18202A"/>
+              <TextBlock x:Name="ErrorSummaryText" Text="Произошла ошибка во время установки."
+                         FontSize="13" Foreground="#566373" TextWrapping="Wrap" Margin="0,8,0,14"/>
+              <Border Background="#F8F9FB" BorderBrush="#DCE2E8" BorderThickness="1" CornerRadius="7" Padding="10">
+                <TextBox x:Name="ErrorDetailsBox" IsReadOnly="True" TextWrapping="Wrap"
+                         BorderThickness="0" Background="Transparent" Foreground="#374151"
+                         FontFamily="Consolas" FontSize="11.2" Height="112" VerticalScrollBarVisibility="Auto"/>
+              </Border>
+            </StackPanel>
+            <DockPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom">
+              <Button x:Name="ErrorCloseBtn" Content="Закрыть" Style="{StaticResource SecondaryBtn}" Height="38" DockPanel.Dock="Left"/>
+              <Button x:Name="RetryBtn" Content="Повторить" Style="{StaticResource PrimaryBtn}" MinWidth="140" HorizontalAlignment="Right"/>
+            </DockPanel>
+          </DockPanel>
+        </Grid>
+        </Border>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

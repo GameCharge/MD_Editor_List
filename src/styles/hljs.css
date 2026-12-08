@@ -1,0 +1,118 @@
+/* Refined syntax highlighting tokens aligned with Light / Paper / Dark themes */
+
+.hljs-comment,
+.hljs-quote {
+  color: #6b7b8c;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #1b4965;
+  font-weight: 500;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag .hljs-attr {
+  color: #8f4e0c;
+}
+
+.hljs-string,
+.hljs-doctag {
+  color: #1b6b4c;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-selector-id,
+.hljs-title.function_ {
+  color: #4c367c;
+  font-weight: 500;
+}
+
+.hljs-type,
+.hljs-class .hljs-title,
+.hljs-built_in,
+.hljs-builtin-name {
+  color: #0e6378;
+}
+
+.hljs-tag,
+.hljs-name,
+.hljs-attribute {
+  color: #1b4965;
+}
+
+.hljs-regexp,
+.hljs-link {
+  color: #1b6b4c;
+}
+
+.hljs-symbol,
+.hljs-bullet {
+  color: #9e2f2b;
+}
+
+.hljs-addition {
+  color: #1b6b4c;
+  background: rgba(27, 107, 76, 0.1);
+}
+
+.hljs-deletion {
+  color: #9e2f2b;
+  background: rgba(158, 47, 43, 0.1);
+}
+
+/* Dark theme syntax */
+[data-theme='dark'] .hljs-comment,
+[data-theme='dark'] .hljs-quote {
+  color: #708090;
+}
+
+[data-theme='dark'] .hljs-keyword,
+[data-theme='dark'] .hljs-selector-tag,
+[data-theme='dark'] .hljs-subst {
+  color: #7ec2e8;
+}
+
+[data-theme='dark'] .hljs-number,
+[data-theme='dark'] .hljs-literal,
+[data-theme='dark'] .hljs-variable,
+[data-theme='dark'] .hljs-template-variable,
+[data-theme='dark'] .hljs-tag .hljs-attr {
+  color: #e6b467;
+}
+
+[data-theme='dark'] .hljs-string,
+[data-theme='dark'] .hljs-doctag {
+  color: #78d1a8;
+}
+
+[data-theme='dark'] .hljs-title,
+[data-theme='dark'] .hljs-section,
+[data-theme='dark'] .hljs-selector-id,
+[data-theme='dark'] .hljs-title.function_ {
+  color: #c2acf0;
+}
+
+[data-theme='dark'] .hljs-type,
+[data-theme='dark'] .hljs-class .hljs-title,
+[data-theme='dark'] .hljs-built_in,
+[data-theme='dark'] .hljs-builtin-name {
+  color: #6fd0dc;
+}
+
+[data-theme='dark'] .hljs-tag,
+[data-theme='dark'] .hljs-name,
+[data-theme='dark'] .hljs-attribute {
+  color: #7ec2e8;
+}
+
+[data-theme='dark'] .hljs-symbol,
+[data-theme='dark'] .hljs-bullet {
+  color: #f08982;
+}

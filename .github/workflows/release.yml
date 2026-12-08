@@ -1,0 +1,83 @@
+name: Build & Release Windows Installer
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Windows x64 (Electron + Custom WPF Installer)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Check Electron entrypoints
+        shell: pwsh
+        run: |
+          node --check electron/main.cjs
+          node --check electron/preload.cjs
+
+      - name: Build app, NSIS payload & custom WPF installer
+        shell: pwsh
+        run: npm run installer
+
+      - name: Generate SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path release -Filter "*.exe" | Where-Object { $_.Name -notlike "*__uninstaller*" }
+          $lines = foreach ($f in $files) {
+            $h = (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$h  $($f.Name)"
+          }
+          Set-Content -Path "release\SHA256SUMS.txt" -Value $lines -Encoding ascii
+          Get-Content "release\SHA256SUMS.txt"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: Лист ${{ inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          body: |
+            ## Установка (Windows 10/11 x64)
+
+            Скачайте и запустите **`List-Installer-*.exe`** из вложений ниже — кастомный автономный установщик (без прав администратора, офлайн-шрифты и деинсталлятор уже внутри).
+
+            > [!NOTE]
+            > Так как `.exe` не подписан платным сертификатом, при первом запуске Windows SmartScreen может показать предупреждение — нажмите **«Подробнее» → «Выполнить в любом случае»**.
+
+            ### Что в релизе
+            - Визуальный WYSIWYG-редактор Markdown в духе Word (лента, панель выделения, `/`-команды)
+            - 4 режима: **Документ**, **Разделённый**, **Исходник** (`Перенос / Строки`), **Чтение**
+            - Таблицы GFM с нижней контекстной панелью, выноски GitHub, подсветка кода, **KaTeX** и живые схемы **Mermaid**
+            - 3 темы (**Светлая**, **Книжная**, **Тёмная**), встроенные кириллические шрифты (`Literata`, `IBM Plex Sans`, `JetBrains Mono`)
+            - Плавный масштаб листа `Ctrl + колёсико` (`50%–220%`)
+            - Экспорт в `.md`, **Word (`.docx`)**, автономный **HTML** и печать в **PDF**
+            - Ассоциация файлов `.md`, `.markdown`, `.mdown`, `.mkd`, `.mdx` по умолчанию
+            - Кастомный безрамочный WPF-установщик с проверкой целостности SHA-256
+          files: |
+            release/List-Installer-*.exe
+            release/SHA256SUMS.txt
