@@ -11,20 +11,21 @@ $stubPath = Join-Path $root "release\List-Installer-stub.exe"
 $outPath = Join-Path $root "release\List-Installer-$version.exe"
 
 if (-not (Test-Path -LiteralPath $payloadPath)) {
-  throw "Не найден $payloadPath. Сначала выполните: npm run desktop:dist"
+  throw "Missing $payloadPath. Run 'npm run desktop:dist' first."
 }
 
 $fw = Join-Path $env:WINDIR "Microsoft.NET\Framework64\v4.0.30319"
 $csc = Join-Path $fw "csc.exe"
 $wpf = Join-Path $fw "WPF"
 if (-not (Test-Path -LiteralPath $csc)) {
-  throw "Не найден компилятор .NET Framework: $csc"
+  throw "Missing .NET Framework compiler: $csc"
 }
 
-Write-Host "1/3 Компиляция кастомного WPF-установщика..." -ForegroundColor Cyan
+Write-Host "1/3 Compiling custom WPF installer..." -ForegroundColor Cyan
 $argsList = @(
   "/nologo",
   "/utf8output",
+  "/codepage:65001",
   "/optimize+",
   "/target:winexe",
   "/platform:x64",
@@ -44,10 +45,10 @@ $argsList = @(
 
 & $csc @argsList
 if ($LASTEXITCODE -ne 0) {
-  throw "Ошибка компиляции csc.exe (код $LASTEXITCODE)"
+  throw "csc.exe failed with exit code $LASTEXITCODE"
 }
 
-Write-Host "2/3 Подсчёт SHA-256 и размера распакованного приложения..." -ForegroundColor Cyan
+Write-Host "2/3 Computing SHA-256 and unpacked size..." -ForegroundColor Cyan
 $payloadBytesLen = (Get-Item -LiteralPath $payloadPath).Length
 $unpackedLen = 0L
 if (Test-Path -LiteralPath $unpackedDir) {
@@ -65,7 +66,7 @@ try {
   $sha.Dispose()
 }
 
-Write-Host "3/3 Сборка автономного $outPath..." -ForegroundColor Cyan
+Write-Host "3/3 Building standalone $outPath..." -ForegroundColor Cyan
 if (Test-Path -LiteralPath $outPath) { Remove-Item -LiteralPath $outPath -Force }
 
 $buf = New-Object byte[] (256 * 1024)
@@ -95,4 +96,4 @@ Remove-Item -LiteralPath $stubPath -Force -ErrorAction SilentlyContinue
 
 $finalMb = [math]::Round((Get-Item -LiteralPath $outPath).Length / 1MB, 2)
 $unpackedMb = [math]::Round($unpackedLen / 1MB, 1)
-Write-Host "Готово! $outPath ($finalMb МБ, распакует ~$unpackedMb МБ)" -ForegroundColor Green
+Write-Host "Done! $outPath ($finalMb MB, unpacks ~$unpackedMb MB)" -ForegroundColor Green

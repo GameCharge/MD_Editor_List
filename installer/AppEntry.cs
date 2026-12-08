@@ -82,7 +82,7 @@ namespace ListMdInstaller
             using (Stream s = asm.GetManifestResourceStream("MainWindow.xaml"))
             {
                 if (s == null) throw new InvalidOperationException("Missing embedded MainWindow.xaml");
-                using (StreamReader sr = new StreamReader(s))
+                using (StreamReader sr = new StreamReader(s, System.Text.Encoding.UTF8))
                 {
                     Window w = (Window)XamlReader.Parse(sr.ReadToEnd());
                     try

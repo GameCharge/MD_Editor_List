@@ -21,8 +21,8 @@
     "test": "vitest run",
     "desktop": "npm run build && electron .",
     "desktop:dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
-    "desktop:pack": "npm run build && electron-builder --win --dir",
-    "desktop:dist": "npm run build && electron-builder --win",
+    "desktop:pack": "npm run build && electron-builder --win --dir --publish never",
+    "desktop:dist": "npm run build && electron-builder --win --publish never",
     "installer": "npm run desktop:dist && powershell -NoProfile -ExecutionPolicy Bypass -File installer/build-installer.ps1",
     "installer:only": "powershell -NoProfile -ExecutionPolicy Bypass -File installer/build-installer.ps1",
     "set-default": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/register-default-md.ps1"
